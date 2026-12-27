@@ -1,36 +1,50 @@
-# IRONFRONT 5V5
+# IRONFRONT — Tactical Operations
 
-A mobile-first third-person tactical shooter prototype.
+A mobile-first, third-person tactical shooter browser prototype.
 
-## Current build
-- Three.js browser prototype (runs on a modern mobile browser).
-- Third-person follow camera.
-- Touch movement pad, jump, aim and fire controls.
-- Basic training targets and elimination counter.
-- Simple blockout environment for early gameplay testing.
+## Current playable build
+- Arabic tactical lobby with Play, Operator and Arsenal sections.
+- Three selectable arenas: Urban District, Desert Base and Industrial Complex.
+- Procedural 3D buildings with doors/windows, streets, cover barriers, crates and lighting.
+- Three selectable operator looks: Ranger, Breach and Ghost.
+- Three selectable weapon profiles: M4 Carbine, Compact SMG and Tactical Shotgun.
+- Local 5v5 simulation: player + four allied bots versus five enemy bots.
+- Third-person camera, touch movement, drag-to-look, aim, fire, reload, jump, crouch and prone/crawl controls.
+- Score, health and ammunition HUD.
+- Return-to-lobby control.
 
-## Run
-Enable GitHub Pages for the `main` branch and repository root:
-**Settings → Pages → Deploy from a branch → main → /(root)**
+## Play
+Open the published game on a phone and rotate the device to landscape:
 
-Then open:
-`https://prosw-coder.github.io/ironfront-5v5/`
+https://prosw-coder.github.io/ironfront-5v5/
 
-## Important scope
-This is an offline prototype, not a finished game and not online 5v5 multiplayer. Real multiplayer requires authoritative server simulation, matchmaking, accounts, anti-cheat, networking tests, and ongoing hosting.
+The game is designed for a modern browser with WebGL and an internet connection for the Three.js CDN dependency.
 
-## Roadmap
-1. Improve character model, animations, weapon handling and mobile controls.
-2. Replace blockout with an optimized modern urban training map.
-3. Add lobby, profile, loadout and skin inventory.
-4. Add match rules and team UI.
-5. Build dedicated server networking and 5v5 matchmaking.
+## Controls
+- Left virtual joystick: move.
+- Drag on the right side: rotate camera / aim direction.
+- Fire: shoot.
+- Aim: shoulder aim.
+- Crouch / Crawl: lower the operator profile.
+- Swap: cycle the selected weapon.
+- Reload / Jump: reload magazine / jump.
+- Lobby: return to the main menu.
 
-## Technology direction
-- Prototype: Three.js + WebGL (mobile browser).
-- Production target: Unity 6 + URP for Android/iOS.
-- 3D asset pipeline: Blender or cloud/AI-assisted asset creation.
-- Backend and multiplayer services to be selected after a playable vertical slice.
+## Important scope and limitations
+This is a playable **offline browser prototype**, not a finished commercial AAA game. The 3D operators, weapons and environments are currently procedural prototype models; they are not production-grade scanned assets or finished animation rigs. The 5v5 match uses local bots only. There is no real online multiplayer, account system, matchmaking, anti-cheat, cloud save, or mobile app package yet.
+
+## Production roadmap
+1. Replace procedural characters, weapons, buildings and props with licensed high-quality 3D assets.
+2. Add proper skeletal rigs and motion-captured locomotion, crouch, prone, reload and weapon animations.
+3. Improve map navigation, cover, collision, sound, effects, optimization and accessibility.
+4. Build a production client in Unity 6 + URP for Android and iOS.
+5. Add authoritative multiplayer servers, matchmaking, parties, accounts, progression, anti-cheat and live operations.
+
+## Technology
+- Current prototype: Three.js + WebGL.
+- Production target: Unity 6 + URP.
+- 3D pipeline: Blender and licensed game-ready assets.
+- Online services: to be selected and implemented as a separate production phase.
 
 ## License
 All rights reserved unless a separate license is added.
