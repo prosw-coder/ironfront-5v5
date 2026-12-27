@@ -12,13 +12,13 @@
 #reticle{position:absolute;left:50%;top:48%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.8}
 #reticle:before,#reticle:after{content:"";position:absolute;background:#d9f5d1;box-shadow:0 0 5px #000}
 #reticle:before{width:2px;height:18px;left:8px}#reticle:after{height:2px;width:18px;top:8px}
-#controls{position:absolute;bottom:calc(env(safe-area-inset-bottom,10px) + 15px);left:15px;right:15px;display:flex;justify-content:space-between;align-items:end;pointer-events:auto}
+#controls{position:absolute;bottom:calc(env(safe-area-inset-bottom,8px) + 8px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;gap:12px}
 .pad{width:126px;height:126px;border-radius:50%;background:#101a1688;border:1px solid #c6d7c477;position:relative;touch-action:none}
 .stick{position:absolute;width:48px;height:48px;border-radius:50%;background:#c4f06b;left:39px;top:39px;box-shadow:0 4px 18px #0008}
-.actions{display:grid;grid-template-columns:repeat(2,64px);gap:10px;align-items:end}
-.action{height:58px;border-radius:18px;border:1px solid #d6e7cb77;background:#101a16d9;color:#eff8e9;font-weight:900;font-size:10px;letter-spacing:1px}
-.action.fire{height:76px;background:#c4f06b;color:#172016;border:0;border-radius:50%;font-size:12px}
-#message{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:#d5e4d1;text-shadow:0 2px 5px #000;white-space:nowrap}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(54px,68px));gap:7px;align-items:end;pointer-events:auto}
+.action{height:48px;border-radius:14px;border:1px solid #d6e7cb77;background:#101a16e8;color:#eff8e9;font-weight:900;font-size:9px;letter-spacing:.5px;touch-action:manipulation}
+.action.fire{height:64px;background:#c4f06b;color:#172016;border:0;border-radius:50%;font-size:11px;grid-row:span 2}
+#look{position:absolute;right:0;top:22%;bottom:30%;width:48%;pointer-events:auto;touch-action:none;z-index:0}#controls{z-index:2}#rotate{display:none;position:fixed;inset:0;z-index:20;background:#0b110e;color:#eaf4e5;place-items:center;text-align:center;padding:30px;font-weight:900;letter-spacing:2px}#rotate span{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:#aebcae;margin-top:12px}@media(orientation:portrait){#rotate{display:grid}}\n#message{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:#d5e4d1;text-shadow:0 2px 5px #000;white-space:nowrap}
 #start{position:fixed;inset:0;background:linear-gradient(180deg,#08100bd9,#101713eF);display:grid;place-items:center;padding:24px;text-align:center}
 .panel{max-width:420px;width:100%;padding:28px 22px;border:1px solid #b5d09a55;border-radius:22px;background:#111c17ed;box-shadow:0 20px 80px #0009}
 .logo{font-size:clamp(30px,9vw,48px);font-weight:1000;letter-spacing:3px;color:#d0f17c}.sub{font-size:10px;letter-spacing:4px;color:#9caa9b;margin:8px 0 22px}
@@ -27,9 +27,9 @@
 @media(min-width:800px){#controls{max-width:900px;margin:auto;left:0;right:0}.pad{width:140px;height:140px}.stick{left:45px;top:45px}}
 </style></head>
 <body><div id="game"></div>
-<div id="hud"><div class="top"><div class="brand">IRONFRONT <small>TACTICAL COMBAT · FIELD TEST 01</small></div><div class="stats"><div class="pill">ELIMS <span id="score">00</span></div><div class="pill">HP <span id="hp">100</span></div></div></div><div id="reticle"></div><div id="message">TRAINING ZONE · MOVE AND ENGAGE</div>
-<div id="controls"><div class="pad" id="pad"><div class="stick" id="stick"></div></div><div class="actions"><button class="action" id="jump">JUMP</button><button class="action" id="reload">RELOAD</button><button class="action" id="aim">AIM</button><button class="action fire" id="fire">FIRE</button></div></div></div>
-<div id="start"><div class="panel"><div class="logo">IRONFRONT</div><div class="sub">5V5 TACTICAL COMBAT</div><p>FIELD TEST 01<br>Third-person mobile combat prototype.<br>Move with the left pad and fire at training targets.</p><button class="launch" id="launch">ENTER TRAINING</button><p class="note">EARLY PROTOTYPE · OFFLINE TRAINING · NOT ONLINE MULTIPLAYER</p></div></div>
+<div id="hud"><div class="top"><div class="brand">IRONFRONT <small>TACTICAL COMBAT · FIELD TEST 01</small></div><div class="stats"><div class="pill">ELIMS <span id="score">00</span></div><div class="pill">HP <span id="hp">100</span></div></div></div><div id="reticle"></div><div id="look" aria-label="Drag to look"></div><div id="message">TRAINING ZONE · MOVE AND ENGAGE</div>
+<div id="controls"><div class="pad" id="pad"><div class="stick" id="stick"></div></div><div class="actions"><button class="action" id="stance">CROUCH</button><button class="action" id="crawl">CRAWL</button><button class="action" id="switch">SWAP GUN</button><button class="action" id="jump">JUMP</button><button class="action" id="reload">RELOAD</button><button class="action" id="aim">AIM</button><button class="action fire" id="fire">FIRE</button></div></div></div>
+<div id="rotate">↻<div>ROTATE YOUR PHONE<span>Designed for landscape play</span></div></div><div id="start"><div class="panel"><div class="logo">IRONFRONT</div><div class="sub">5V5 TACTICAL COMBAT</div><p>FIELD TEST 01<br>Third-person mobile combat prototype.<br>Move with the left pad and fire at training targets.</p><button class="launch" id="launch">ENTER TRAINING</button><p class="note">EARLY PROTOTYPE · OFFLINE TRAINING · NOT ONLINE MULTIPLAYER</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const root=document.querySelector('#game');
@@ -54,10 +54,14 @@ limb(player,0,1.05,0,.66,.78,.36,cloth);limb(player,0,1.18,.2,.72,.42,.16,gear);
 const head=new THREE.Group();head.position.set(0,1.58,0);player.add(head);limb(head,0,0,0,.38,.42,.36,skin);limb(head,0,.17,-.015,.43,.22,.4,dark);limb(head,0,.04,.19,.36,.12,.08,visor);
 const armL=limb(player,-.48,1.12,-.02,.2,.65,.22,dark),armR=limb(player,.48,1.12,-.02,.2,.65,.22,dark);
 limb(player,-.2,.38,0,.25,.65,.28,dark);limb(player,.2,.38,0,.25,.65,.28,dark);
-const gun=limb(player,.37,1.02,-.48,.16,.16,.95,gear);gun.rotation.x=-.05;
+const weaponRig=new THREE.Group();weaponRig.position.set(.37,1.02,-.48);player.add(weaponRig);
+function gunPart(x,y,z,sx,sy,sz,material){const q=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);q.position.set(x,y,z);q.castShadow=true;weaponRig.add(q);return q}
+const metal=mat(0x202923,.38,.72),polymer=mat(0x343d36,.72,.08),sightMat=mat(0x111914,.25,.25);
+let weaponIndex=0;const weaponNames=['ASSAULT RIFLE','COMPACT SMG','TACTICAL SHOTGUN'];
+function buildWeapon(kind){while(weaponRig.children.length)weaponRig.remove(weaponRig.children[0]);const barrel=kind===2?1.12:kind===1?.62:1.0;gunPart(0,0,0,.17,.17,barrel,metal);gunPart(0,-.08,.12,.22,.12,.38,polymer);gunPart(0,.12,-.08,.12,.1,.28,sightMat);gunPart(0,.01,-barrel*.53,.075,.075,.38,metal);gunPart(0,-.22,.05,.15,.28,.16,polymer);gunPart(0,.15,.12,.2,.06,.2,metal);if(kind!==2)gunPart(0,.1,-.25,.12,.13,.22,sightMat)}buildWeapon(weaponIndex);
 const targets=[];const targetMat=mat(0x9c5140);
 for(let i=0;i<7;i++){const g=new THREE.Group();g.position.set((i%2?1:-1)*(3+Math.random()*4),0,-13-i*8);scene.add(g);limb(g,0,1,0,.6,1.6,.38,targetMat);limb(g,0,2,0,.42,.42,.42,mat(0x343b35));targets.push({group:g,alive:true})}
-let score=0,ammo=30,moveX=0,moveY=0,active=false,jumpV=0,groundY=0,aiming=false;
+let score=0,ammo=30,moveX=0,moveY=0,active=false,jumpV=0,groundY=0,aiming=false,stance=0,yaw=0,pitch=0;
 const ray=new THREE.Raycaster();const clock=new THREE.Clock();
 const playerSpeed=5.4;
 function fire(){if(!active||ammo<=0)return;ammo--;ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(targets.filter(t=>t.alive).map(t=>t.group),true);if(hits.length){const t=targets.find(t=>t.alive&&t.group===hits[0].object.parent);if(t){t.alive=false;t.group.visible=false;score++;document.querySelector('#score').textContent=String(score).padStart(2,'0')}}}
@@ -67,15 +71,22 @@ pad.addEventListener('pointerdown',e=>{touching=true;pad.setPointerCapture(e.poi
 pad.addEventListener('pointerup',endPad);pad.addEventListener('pointercancel',endPad);
 document.querySelector('#fire').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
 document.querySelector('#jump').onclick=()=>{if(active&&player.position.y<.05)jumpV=7};
-document.querySelector('#reload').onclick=()=>{ammo=30;document.querySelector('#message').textContent='MAGAZINE REFILLED · 30 ROUNDS'};
+document.querySelector('#reload').onclick=()=>{ammo=weaponIndex===2?8:30;document.querySelector('#message').textContent='MAGAZINE REFILLED'};
+document.querySelector('#stance').onclick=()=>{stance=stance===1?0:1;player.scale.y=stance===1?.72:1;player.position.y=0;document.querySelector('#stance').textContent=stance===1?'STAND':'CROUCH';document.querySelector('#crawl').textContent='CRAWL'};
+document.querySelector('#crawl').onclick=()=>{stance=stance===2?0:2;player.scale.y=stance===2?.42:1;player.position.y=0;document.querySelector('#stance').textContent=stance===2?'STAND':'CROUCH';document.querySelector('#crawl').textContent=stance===2?'STOP CRAWL':'CRAWL'};
+document.querySelector('#switch').onclick=()=>{weaponIndex=(weaponIndex+1)%3;buildWeapon(weaponIndex);ammo=weaponIndex===2?8:30;document.querySelector('#message').textContent='EQUIPPED · '+weaponNames[weaponIndex]};
 document.querySelector('#aim').onpointerdown=()=>{aiming=true};document.querySelector('#aim').onpointerup=()=>{aiming=false};
-document.querySelector('#launch').onclick=()=>{active=true;document.querySelector('#start').style.display='none'};
+document.querySelector('#launch').onclick=()=>{active=true;document.querySelector('#start').style.display='none';if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})};
+const lookZone=document.querySelector('#look');let lookPointer=null,lastLookX=0,lastLookY=0;
+lookZone.addEventListener('pointerdown',e=>{lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;lookZone.setPointerCapture(e.pointerId)});
+lookZone.addEventListener('pointermove',e=>{if(lookPointer!==e.pointerId)return;const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;lastLookX=e.clientX;lastLookY=e.clientY;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.003,-.25,.35)});
+lookZone.addEventListener('pointerup',()=>lookPointer=null);lookZone.addEventListener('pointercancel',()=>lookPointer=null);
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
-if(active){const forward=new THREE.Vector3(0,0,-1),right=new THREE.Vector3(1,0,0);player.position.x+=moveX*playerSpeed*dt;player.position.z+=moveY*playerSpeed*dt;player.position.x=THREE.MathUtils.clamp(player.position.x,-8,8);player.position.z=THREE.MathUtils.clamp(player.position.z,-25,5);
+if(active){const forward=new THREE.Vector3(0,0,-1),right=new THREE.Vector3(1,0,0);const speed=playerSpeed*(stance===1?.58:stance===2?.28:1);player.position.x+=moveX*speed*dt;player.position.z+=moveY*speed*dt;player.position.x=THREE.MathUtils.clamp(player.position.x,-8,8);player.position.z=THREE.MathUtils.clamp(player.position.z,-25,5);
 jumpV-=18*dt;player.position.y=Math.max(0,player.position.y+jumpV*dt);if(player.position.y===0)jumpV=0;
-const moving=Math.abs(moveX)+Math.abs(moveY)>.12;player.rotation.y=THREE.MathUtils.lerp(player.rotation.y,Math.atan2(moveX,-moveY||.001),dt*5);
+const moving=Math.abs(moveX)+Math.abs(moveY)>.12;player.rotation.y=THREE.MathUtils.lerp(player.rotation.y,yaw+(moving?Math.atan2(moveX,-moveY||.001)*.35:0),dt*5);
 armL.rotation.x=moving?Math.sin(performance.now()*.012)*.16:0;armR.rotation.x=moving?-Math.sin(performance.now()*.012)*.16:0;
-const desired=new THREE.Vector3(player.position.x+3.8,player.position.y+3.2,player.position.z+6.5);camera.position.lerp(desired,1-Math.exp(-5*dt));camera.lookAt(player.position.x,player.position.y+1.2,player.position.z-4);
+const shoulder=aiming?2.3:3.8;const desired=new THREE.Vector3(player.position.x+Math.sin(yaw)*shoulder,player.position.y+(stance===2?1.7:stance===1?2.3:3.2)+pitch*4,player.position.z+Math.cos(yaw)*shoulder+4.8);camera.position.lerp(desired,1-Math.exp(-7*dt));camera.lookAt(player.position.x+Math.sin(yaw)*3,player.position.y+(stance===2?.65:stance===1?.9:1.2)+pitch*3,player.position.z-Math.cos(yaw)*3);
 camera.fov=aiming?48:65;camera.updateProjectionMatrix();
 }
 renderer.render(scene,camera)}
